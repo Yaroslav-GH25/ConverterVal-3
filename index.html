@@ -1,0 +1,229 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="converter">
+
+        <!-- Панели выбора валют -->
+        <section class="currency-section">
+
+            <!-- Исходная валюта -->
+            <div class="currency-box">
+
+                <input
+                    type="number"
+                    id="amount-from"
+                    class="currency-input"
+                    value="1"
+                    min="0"
+                    placeholder="Сумма"
+                >
+
+                <div class="currency-select">
+                    <select id="currency-from">
+                        <option value="USD" selected>🇺🇸 USD</option>
+                        <option value="EUR">🇪🇺 EUR</option>
+                        <option value="RUB">🇷🇺 RUB</option>
+                        <option value="GBP">🇬🇧 GBP</option>
+                        <option value="CNY">🇨🇳 CNY</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Кнопка смены валют -->
+            <button
+                type="button"
+                id="swap-currencies"
+                class="swap-button"
+                aria-label="Поменять валюты местами"
+            >
+                ⇄
+            </button>
+
+            <!-- Целевая валюта -->
+            <div class="currency-box">
+
+                <input
+                    type="number"
+                    id="amount-to"
+                    class="currency-input"
+                    value="83.38"
+                    min="0"
+                    placeholder="Результат"
+                >
+
+                <div class="currency-select">
+                    <select id="currency-to">
+                        <option value="USD">🇺🇸 USD</option>
+                        <option value="EUR">🇪🇺 EUR</option>
+                        <option value="RUB" selected>🇷🇺 RUB</option>
+                        <option value="GBP">🇬🇧 GBP</option>
+                        <option value="CNY">🇨🇳 CNY</option>
+                    </select>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Информация о курсе валют -->
+        <section class="exchange-info">
+
+            <p class="exchange-source">
+                ЦБ РФ
+            </p>
+
+            <div class="exchange-description">
+
+                <span id="exchange-rate-text">
+                    1 Доллар США = 83,38 Российского рубля
+                </span>
+
+                <div class="exchange-change">
+
+                    <span class="change-arrow">↑</span>
+
+                    <span id="exchange-change-value">
+                        1,71 ₽
+                    </span>
+
+                    <span id="exchange-change-percent">
+                        2,09% за месяц
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Выбор периода статистики -->
+        <section class="chart-section">
+
+            <div class="chart-controls">
+
+                <button
+                    class="period-button active"
+                    data-period="month"
+                    type="button"
+                >
+                    Месяц
+                </button>
+
+                <button
+                    class="period-button"
+                    data-period="year"
+                    type="button"
+                >
+                    Год
+                </button>
+
+                <button
+                    class="period-button"
+                    data-period="all"
+                    type="button"
+                >
+                    Всё время
+                </button>
+
+            </div>
+
+
+            <!-- График изменения курса -->
+            <div class="chart-container">
+
+                <div class="chart">
+
+                    <svg
+                        class="exchange-chart"
+                        viewBox="0 0 600 200"
+                        preserveAspectRatio="none"
+                        role="img"
+                        aria-label="График изменения курса валют"
+                    >
+
+                        <!-- Линии сетки -->
+                        <line x1="0" y1="30" x2="560" y2="30"/>
+                        <line x1="0" y1="80" x2="560" y2="80"/>
+                        <line x1="0" y1="130" x2="560" y2="130"/>
+                        <line x1="0" y1="180" x2="560" y2="180"/>
+
+                        <!-- Линия курса -->
+                        <polyline
+                            <polyline
+    class="chart-line"
+    fill="none"
+    stroke="#4caf50"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+    points="                        0,160
+                            25,150
+                            55,125
+                            80,70
+                            105,85
+                            130,75
+                            155,50
+                            180,105
+                            205,80
+                            230,85
+                            255,110
+                            280,140
+                            305,115
+                            330,118
+                            355,112
+                            380,100
+                            405,115
+                            430,105
+                            455,95
+                            480,45
+                            505,45
+                            530,60
+                            555,15
+                            "
+                        />
+
+                    </svg>
+
+                    <!-- Значения справа -->
+                    <div class="chart-values">
+                        <span>83</span>
+                        <span>82,5</span>
+                        <span>82</span>
+                        <span>81,5</span>
+                    </div>
+
+                </div>
+
+                <!-- Даты под графиком -->
+                <div class="chart-dates">
+                    <span>4 нояб. 2026 г.</span>
+                    <span>14 нояб.</span>
+                    <span>21 нояб.</span>
+                    <span>28 нояб.</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
