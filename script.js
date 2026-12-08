@@ -278,12 +278,12 @@ function calculateConversion() {
 
         const result = amount * currentRate;
 
-        amountTo.value = result.toFixed(6);
+        amountTo.value = result.toFixed(3);
     } else {
 
         const result = amount / currentRate;
 
-        amountTo.value = result.toFixed(6);
+        amountTo.value = result.toFixed(3);
 
     }
 
