@@ -76,6 +76,7 @@ const chartDates = document.querySelector(".chart-dates");
 const periodButtons =
     document.querySelectorAll(".period-button");
 
+const convertButton = document.getElementById("convert-button");
 
 /* ==========================================
    3. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
@@ -629,6 +630,15 @@ currencyTo.addEventListener("change", () => {
     refreshAll();
 
 });
+
+convertButton.addEventListener("click", () => {
+
+    // Источником всегда является левое поле
+    activeInput = "from";
+
+    // Выполняем конвертацию
+    calculateConversion();
+
 
 
 /* ==========================================
